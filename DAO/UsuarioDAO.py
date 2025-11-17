@@ -47,39 +47,37 @@ class UsuarioDAO:
 			conn.close()
 
 	def listar_usuarios(self) -> List['Usuario']:
-		conn = Conexion.obtener_conexion()
-
+	    conn = Conexion.obtener_conexion()
 		try:
-            conn = Conexion.obtener_conexion()
-            with conn.cursor() as cursor:
-                cursor.execute("SELECT * FROM usuario")
-                filas = cursor.fetchall()
-                return [UsuarioDTO(
+			with conn.cursor() as cursor:
+				cursor.execute("SELECT * FROM usuario")
+				filas = cursor.fetchall()
+				return [Usuario(
                     id_usuario=f['id_usuario'],
                     nombre=f['nombre'],
                     email=f['email'],
                     contrasena_hash=f['contrasena_hash'],
                     rol=f['rol']
                 ) for f in filas]
-        finally:
-            Conexion.cerrar_conexion(conn)
+		except Exception as e:
+			print(f"Ha ocurrido un error: {e}")
+		finally:
+			Conexion.cerrar_conexion(conn)
 
 
 	def actualizar_usuario(self, id_usuario: int, nuevo_usuario: Usuario) -> Usuario:
 		...
 	def eliminar_usuario(self, id_usuario: int)-> int:
 		conn = Conexion.obtener_conexion()
-
 		try:
-            conn = Conexion.obtener_conexion()
-            with conn.cursor() as cursor:
-                cursor.execute("DELETE FROM usuario WHERE id_usuario = %s", (id_usuario,))
-                conn.commit()
-                return cursor.rowcount > 0
-        except Exception as e:
-            if conn:
-                conn.rollback()
-            print(f"Ha ocurrido un error: {e}")
-        finally:
-            Conexion.cerrar_conexion(conn)
+			with conn.cursor() as cursor:
+				cursor.execute("DELETE FROM usuario WHERE id_usuario = %s", (id_usuario,))
+				conn.commit()
+				return cursor.rowcount > 0
+		except Exception as e:
+			if conn:
+				conn.rollback()
+				print(f"Ha ocurrido un error: {e}")
+		finally:
+			Conexion.cerrar_conexion(conn)
 

@@ -38,6 +38,7 @@ class MenuProyectos:
             estado = input("Estado (por defecto 'ACTIVO'): ").strip() or "ACTIVO"
 
             dto = Proyecto(
+                id_proyecto=None,
                 nombre=nombre,
                 descripcion=descripcion,
                 fecha_inicio=fecha_inicio,
@@ -56,7 +57,7 @@ class MenuProyectos:
                 return
             print("\n--- 📋 Lista de Proyectos ---")
             for p in proyectos:
-                print(f"ID: {p.id_proyecto} | {p.nombre} | Estado: {p.estado}")
+                print(f"ID: {p['id_proyecto']} | {p['nombre']} | Estado: {p['estado']}\nDescripcion: {p['descripcion']}")
         except Exception as e:
             print(f"❌ Error al listar proyectos: {e}")
 

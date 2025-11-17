@@ -28,7 +28,7 @@ class MenuDepartamentos:
             nombre = input("Nombre del departamento: ").strip()
             gerente_id = input("ID del gerente (opcional): ").strip()
             gerente_id = int(gerente_id) if gerente_id else None
-            dto = Departamento(nombre=nombre, gerente_id=gerente_id)
+            dto = Departamento(id_departamento=None, nombre=nombre, gerente_id=gerente_id)
             id_nuevo = self.dao.crear(dto)
             print(f"✅ Departamento creado con ID: {id_nuevo}")
         except Exception as e:

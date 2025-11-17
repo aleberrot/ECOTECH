@@ -4,20 +4,19 @@ from typing import List
 
 class EmpleadoDAO:
     def crear(self, empleado_dto: Empleado):
-        conn = None
+        conn = Conexion.obtener_conexion()
         try:
-            conn = Conexion.obtener_conexion()
             with conn.cursor() as cursor:
                 # 1. Insertar en usuario
                 cursor.execute("""
                     INSERT INTO usuario (nombre, email, contrasena_hash, rol)
-                    VALUES (%s, %s, %s, 'EMPLEADO')
-                """, (empleado_dto.nombre, empleado_dto.email, empleado_dto.contrasena_hash))
+                    VALUES (%s, %s, %s, %s)
+                """, (empleado_dto.nombre, empleado_dto.email, empleado_dto.contrasena_hash, empleado_dto.rol))
                 id_usuario = cursor.lastrowid
 
                 # 2. Insertar en empleado
                 cursor.execute("""
-                    INSERT INTO empleado (id_empleado, direccion, telefono, fecha_creacion, salario_cifrado, departamento_id)
+                    INSERT INTO empleado (id_empleado, direccion, telefono, fecha_inicio, salario_cifrado, departamento_id)
                     VALUES (%s, %s, %s, %s, %s, %s)
                 """, (id_usuario, empleado_dto.direccion, empleado_dto.telefono,
                       empleado_dto.fecha_creacion, empleado_dto.salario_cifrado,
@@ -37,14 +36,15 @@ class EmpleadoDAO:
             conn = Conexion.obtener_conexion()
             with conn.cursor() as cursor:
                 cursor.execute("""
-                    SELECT u.id_usuario, u.nombre, u.email, u.contrasena_hash,
-                           e.direccion, e.telefono, e.fecha_creacion, e.salario_cifrado, e.departamento_id
+                    SELECT u.id_usuario, u.nombre, u.email, u.contrasena_hash, u.fecha_creacion, u.rol,
+                           e.direccion, e.telefono, e.salario_cifrado , e.departamento_id
                     FROM usuario u
                     JOIN empleado e ON u.id_usuario = e.id_empleado
-                    WHERE u.rol = 'EMPLEADO'
+                    WHERE u.rol = 'EMPLEADO' || u.rol = 'ADMIN'
                 """)
                 filas = cursor.fetchall()
-                return [Empleado(**f) for f in filas]
+                #return [Empleado(**f) for f in filas]
+                return filas
         finally:
             Conexion.cerrar_conexion(conn)
 
@@ -55,13 +55,13 @@ class EmpleadoDAO:
             with conn.cursor() as cursor:
                 cursor.execute("""
                     SELECT u.id_usuario, u.nombre, u.email, u.contrasena_hash,
-                           e.direccion, e.telefono, e.fecha_creacion, e.salario_cifrado, e.departamento_id
+                           e.direccion, e.telefono, e.fecha_inicio, e.salario_cifrado, e.departamento_id
                     FROM usuario u
                     JOIN empleado e ON u.id_usuario = e.id_empleado
                     WHERE u.id_usuario = %s
                 """, (id_empleado,))
                 f = cursor.fetchone()
-                return EmpleadoDTO(**f) if f else None
+                return Empleado(**f) if f else None
         finally:
             Conexion.cerrar_conexion(conn)
 

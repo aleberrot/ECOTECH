@@ -29,18 +29,19 @@ class MenuRegistroTiempo:
     def _crear(self):
         try:
             print("\n--- 📝 Registrar Horas ---")
-            empleado_id = int(input("ID del empleado: "))
-            proyecto_id = int(input("ID del proyecto: "))
+            id_empleado = int(input("ID del empleado: "))
+            id_proyecto = int(input("ID del proyecto: "))
             fecha = input("Fecha (YYYY-MM-DD): ").strip()
             horas = float(input("Horas trabajadas: "))
             descripcion = input("Descripción de tareas: ").strip()
 
             dto = RegistroTiempo(
+                id_registro=None,
                 fecha=fecha,
                 horas=horas,
                 descripcion=descripcion,
-                empleado_id=empleado_id,
-                proyecto_id=proyecto_id
+                id_empleado=id_empleado,
+                id_proyecto=id_proyecto
             )
             id_nuevo = self.dao.crear(dto)
             print(f"✅ Registro de tiempo creado con ID: {id_nuevo}")
@@ -58,7 +59,7 @@ class MenuRegistroTiempo:
                 return
             print(f"\n--- 📋 Registros del Empleado {emp_id} ---")
             for r in registros:
-                print(f"Fecha: {r.fecha} | {r.horas}h | {r.descripcion} | Proyecto: {r.proyecto_id}")
+                print(f"Fecha: {r['fecha']} | {r['horas']}h | {r['descripcion']} | Proyecto: {r['proyecto_id']}")
         except Exception as e:
             print(f"❌ Error al listar registros: {e}")
 
@@ -71,6 +72,6 @@ class MenuRegistroTiempo:
                 return
             print(f"\n--- 📋 Registros del Proyecto {proy_id} ---")
             for r in registros:
-                print(f"Fecha: {r.fecha} | {r.horas}h | Empleado: {r.empleado_id} | {r.descripcion}")
+                print(f"Fecha: {r['fecha']} | {r['horas']}h | Empleado: {r['empleado_id']} | {r['descripcion']}")
         except Exception as e:
             print(f"❌ Error al listar registros: {e}")

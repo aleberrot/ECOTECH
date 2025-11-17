@@ -40,6 +40,7 @@ class MenuEmpleados:
             telefono = input("Teléfono: ").strip()
             fecha_creacion = input("Fecha de creacion (YYYY-MM-DD): ").strip()
             salario = input("Salario (se cifrará): ").strip()
+            rol = input("Ingrese su rol: (ADMIN/EMPLEADO) ").strip()
             depto_id = input("ID del Departamento (deje vacío si no aplica): ").strip()
             depto_id = int(depto_id) if depto_id else None
 
@@ -47,7 +48,11 @@ class MenuEmpleados:
             hash_pass = bcrypt.hashpw(contrasena.encode(), bcrypt.gensalt()).decode()
             salario_cifrado = f"AES:{salario}"  # En producción: usar cryptography
 
+            # Validar rol
+            rol_db = rol if rol.upper() in ['ADMIN', 'EMPLEADO'] else 'EMPLEADO'
+
             dto = Empleado(
+                id_usuario=None, rol=rol_db,
                 nombre=nombre, email=email, contrasena_hash=hash_pass,
                 direccion=direccion, telefono=telefono, fecha_creacion=fecha_creacion,
                 salario_cifrado=salario_cifrado, departamento_id=depto_id
@@ -65,7 +70,7 @@ class MenuEmpleados:
                 return
             print("\n--- 📋 Lista de Empleados ---")
             for e in empleados:
-                print(f"ID: {e.id_empleado} | {e.nombre} | {e.email} | Depto: {e.departamento_id}")
+                print(f"ID: {e['id_usuario']} | {e['nombre']} | {e['email']} | Depto: {e['departamento_id']}")
         except Exception as e:
             print(f"❌ Error al listar empleados: {e}")
 

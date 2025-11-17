@@ -30,11 +30,13 @@ class ProyectoDAO:
             with conn.cursor() as cursor:
                 cursor.execute("SELECT * FROM proyecto")
                 filas = cursor.fetchall()
-                return [Proyecto(**f) for f in filas]
+                #return [Proyecto(**f) for f in filas]
+                return filas
+            
         finally:
             Conexion.cerrar_conexion(conn)
 
-    def actualizar(self, proyecto_dto: ProyectoDTO):
+    def actualizar(self, proyecto_dto: Proyecto):
         conn = None
         try:
             conn = Conexion.obtener_conexion()

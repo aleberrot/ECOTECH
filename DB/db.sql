@@ -94,6 +94,18 @@ CREATE TABLE registro_tiempo (
         FOREIGN KEY (proyecto_id) REFERENCES proyecto(id_proyecto) ON DELETE CASCADE
 );
 
+-- Tabla para almacenar indicadores económicos consultados
+CREATE TABLE indicadores_economicos (
+    id_registro INT PRIMARY KEY AUTO_INCREMENT,
+    nombre_indicador VARCHAR(10) NOT NULL, -- 'UF', 'DOLAR', etc.
+    fecha_indicador DATE NOT NULL,         -- Fecha del valor del indicador
+    valor DECIMAL(15, 2) NOT NULL,         -- Valor del indicador
+    fecha_consulta DATETIME DEFAULT CURRENT_TIMESTAMP, -- Fecha de la consulta
+    usuario_consulta_id INT,               -- ID del usuario que consultó
+    proveedor VARCHAR(50) DEFAULT 'findic.cl', -- Proveedor de la API
+    FOREIGN KEY (usuario_consulta_id) REFERENCES usuario(id_usuario) ON DELETE SET NULL
+);
+
 
 ALTER TABLE departamento
 ADD CONSTRAINT fk_departamento_gerente 

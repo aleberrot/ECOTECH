@@ -48,21 +48,21 @@ class UsuarioDAO:
 
 	def listar_usuarios(self) -> List['Usuario']:
 	    conn = Conexion.obtener_conexion()
-		try:
-			with conn.cursor() as cursor:
-				cursor.execute("SELECT * FROM usuario")
-				filas = cursor.fetchall()
-				return [Usuario(
+	    try:
+	    	with conn.cursor() as cursor:
+	    		cursor.execute("SELECT * FROM usuario")
+	    		filas = cursor.fetchall()
+	    		return [Usuario(
                     id_usuario=f['id_usuario'],
                     nombre=f['nombre'],
                     email=f['email'],
                     contrasena_hash=f['contrasena_hash'],
                     rol=f['rol']
                 ) for f in filas]
-		except Exception as e:
-			print(f"Ha ocurrido un error: {e}")
-		finally:
-			Conexion.cerrar_conexion(conn)
+	    except Exception as e:
+	    	print(f"Ha ocurrido un error: {e}")
+	    finally:
+	    	Conexion.cerrar_conexion(conn)
 
 
 	def actualizar_usuario(self, id_usuario: int, nuevo_usuario: Usuario) -> Usuario:
@@ -81,3 +81,14 @@ class UsuarioDAO:
 		finally:
 			Conexion.cerrar_conexion(conn)
 
+	def obtener_usuario_por_email(self, email):
+		conn = Conexion.obtener_conexion()
+		try:
+			with conn.cursor() as cursor:
+				cursor.execute("SELECT * FROM usuario WHERE email = %s", (email, ))
+				usuario_db = cursor.fetchone()
+				return usuario_db
+		except Exception as e:
+			print(f"Ha ocurrido un error: {e}")
+		finally:
+			Conexion.cerrar_conexion(conn)

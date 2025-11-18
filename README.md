@@ -418,6 +418,8 @@ class MenuEmpleados:
 
 - Salarios cifrados usando AES antes de almacenarse.
 - Claves de cifrado gestionadas externamente (KMS).
+- Ocultamiento de Contraseñas en Consola.
+- Uso de la librería `getpass` para ocultar la contraseña cuando se ingresa por la terminal.
 
 #### Validación de Entradas
 

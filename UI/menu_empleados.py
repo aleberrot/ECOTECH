@@ -2,6 +2,9 @@
 from DAO.EmpleadoDAO import EmpleadoDAO
 from DTO.Empleado import Empleado
 import bcrypt
+from SERVICIO.Cifrado import CifradoService
+import getpass
+
 
 class MenuEmpleados:
     def __init__(self):
@@ -35,7 +38,8 @@ class MenuEmpleados:
             print("\n--- 📝 Registro de Empleado ---")
             nombre = input("Nombre: ").strip()
             email = input("Email: ").strip()
-            contrasena = input("Contraseña: ").strip()
+
+            contrasena = getpass.getpass("Contraseña: ").strip()
             direccion = input("Dirección: ").strip()
             telefono = input("Teléfono: ").strip()
             fecha_creacion = input("Fecha de creacion (YYYY-MM-DD): ").strip()
@@ -44,9 +48,8 @@ class MenuEmpleados:
             depto_id = input("ID del Departamento (deje vacío si no aplica): ").strip()
             depto_id = int(depto_id) if depto_id else None
 
-            # Cifrar contraseña y salario (simulado)
             hash_pass = bcrypt.hashpw(contrasena.encode(), bcrypt.gensalt()).decode()
-            salario_cifrado = f"AES:{salario}"  # En producción: usar cryptography
+            salario_cifrado = CifradoService.cifrar_dato(str(salario))
 
             # Validar rol
             rol_db = rol if rol.upper() in ['ADMIN', 'EMPLEADO'] else 'EMPLEADO'
